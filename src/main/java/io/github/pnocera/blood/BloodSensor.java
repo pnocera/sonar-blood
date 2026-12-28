@@ -10,6 +10,7 @@ import java.util.HashSet;
 import java.util.List;
 import java.util.Map;
 import java.util.Set;
+import org.slf4j.LoggerFactory;
 import org.sonar.api.batch.fs.InputComponent;
 import org.sonar.api.batch.fs.InputFile;
 import org.sonar.api.batch.fs.TextRange;
@@ -63,6 +64,10 @@ public final class BloodSensor implements Sensor {
         }
         for (var finding : findings) {
             InputFile file = files.get(base.resolve(finding.file()).normalize());
+            if (file == null && !finding.file().isBlank()) {
+                LoggerFactory.getLogger(BloodSensor.class).warn("Skipping unindexed Blood source {}", finding.file());
+                continue;
+            }
             if (file == null || finding.line() < 1 || finding.line() > file.lines()) {
                 String location = finding.file().isEmpty() ? "" : finding.file() + ":" + finding.line() + " ";
                 issue(context, context.project(), finding.rule(), null, location + finding.message());

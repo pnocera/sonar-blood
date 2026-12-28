@@ -35,6 +35,7 @@ final class Analysis {
     private boolean body;
     private int bodyDepth;
     private String previous = "";
+    private String logicalRun = "";
     int complexity;
     int cognitive;
 
@@ -92,6 +93,7 @@ final class Analysis {
                 functionStart = cognitive;
             }
         }
+        logicalRun = "";
         blocks.push(decision);
         if (decision) {
             nesting++;
@@ -128,13 +130,20 @@ final class Analysis {
         }
         if (CONTROL.contains(text)) {
             decision = true;
+            logicalRun = "";
             cognitive += previous.equals("else") ? 1 : 1 + nesting;
             complexity++;
         } else if (LOGICAL.contains(text)) {
             complexity++;
-            cognitive++;
+            if (!logicalRun.equals(text)) {
+                cognitive++;
+                logicalRun = text;
+            }
         } else if (text.equals("else") && !next.equals("if")) {
             cognitive++;
+            decision = true;
+        } else if (EXEC.contains(text) || text.equals(",") || text.equals(";")) {
+            logicalRun = "";
         }
     }
 

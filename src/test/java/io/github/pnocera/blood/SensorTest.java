@@ -96,4 +96,14 @@ class SensorTest {
         Path relative = Path.of("blood");
         assertThrows(IllegalArgumentException.class, () -> BloodCompiler.run(relative, root, root));
     }
+
+    @Test
+    void skipsFilesOutsideScannerScope() throws IOException {
+        Files.writeString(root.resolve("lint.json"), """
+            {"findings":[{"rule":"unused_local","span":{"file":"vendor/x.blood","line":2},"message":"unused"}]}
+            """);
+        sensor.execute(context);
+        verify(context, never()).project();
+        verify(context.newIssue(), never()).forRule(RuleKey.of("blood", "unused_local"));
+    }
 }

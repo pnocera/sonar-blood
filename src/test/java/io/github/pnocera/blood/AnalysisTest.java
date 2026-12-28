@@ -81,4 +81,11 @@ class AnalysisTest {
         assertEquals("number", data.functions.get(1).name().text());
         assertEquals(1, data.debug.size());
     }
+
+    @Test
+    void countsLogicalRunsAndNestedAlternatives() {
+        var data = analyze("fn f() { if a && b && c || d {} else { if e {} } }");
+        assertEquals(6, data.cognitive);
+        assertEquals(6, data.complexity);
+    }
 }
