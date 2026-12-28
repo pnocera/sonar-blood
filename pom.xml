@@ -7,6 +7,13 @@
   <packaging>sonar-plugin</packaging>
   <name>Blood</name>
   <description>Blood language support for SonarQube</description>
+  <licenses>
+    <license>
+      <name>MIT</name>
+      <url>https://opensource.org/license/mit/</url>
+      <distribution>repo</distribution>
+    </license>
+  </licenses>
   <properties>
     <maven.compiler.release>17</maven.compiler.release>
     <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
@@ -37,35 +44,47 @@
       <scope>test</scope>
     </dependency>
   </dependencies>
-  <build><plugins>
-    <plugin>
-      <groupId>org.sonarsource.sonar-packaging-maven-plugin</groupId>
-      <artifactId>sonar-packaging-maven-plugin</artifactId>
-      <version>1.25.1.3002</version>
-      <extensions>true</extensions>
-      <configuration>
-        <pluginKey>blood</pluginKey>
-        <pluginClass>io.github.pnocera.blood.BloodPlugin</pluginClass>
-        <pluginName>Blood</pluginName>
-        <requiredForLanguages>blood</requiredForLanguages>
-      </configuration>
-    </plugin>
-    <plugin>
-      <artifactId>maven-compiler-plugin</artifactId>
-      <version>3.14.1</version>
-    </plugin>
-    <plugin>
-      <artifactId>maven-surefire-plugin</artifactId>
-      <version>3.5.4</version>
-    </plugin>
-    <plugin>
-      <groupId>org.jacoco</groupId>
-      <artifactId>jacoco-maven-plugin</artifactId>
-      <version>0.8.14</version>
-      <executions>
-        <execution><goals><goal>prepare-agent</goal></goals></execution>
-        <execution><id>report</id><phase>verify</phase><goals><goal>report</goal></goals></execution>
-      </executions>
-    </plugin>
-  </plugins></build>
+  <build>
+    <resources>
+      <resource>
+        <directory>src/main/resources</directory>
+      </resource>
+      <resource>
+        <directory>${project.basedir}</directory>
+        <targetPath>META-INF</targetPath>
+        <includes><include>LICENSE</include></includes>
+      </resource>
+    </resources>
+    <plugins>
+      <plugin>
+        <groupId>org.sonarsource.sonar-packaging-maven-plugin</groupId>
+        <artifactId>sonar-packaging-maven-plugin</artifactId>
+        <version>1.25.1.3002</version>
+        <extensions>true</extensions>
+        <configuration>
+          <pluginKey>blood</pluginKey>
+          <pluginClass>io.github.pnocera.blood.BloodPlugin</pluginClass>
+          <pluginName>Blood</pluginName>
+          <requiredForLanguages>blood</requiredForLanguages>
+        </configuration>
+      </plugin>
+      <plugin>
+        <artifactId>maven-compiler-plugin</artifactId>
+        <version>3.14.1</version>
+      </plugin>
+      <plugin>
+        <artifactId>maven-surefire-plugin</artifactId>
+        <version>3.5.4</version>
+      </plugin>
+      <plugin>
+        <groupId>org.jacoco</groupId>
+        <artifactId>jacoco-maven-plugin</artifactId>
+        <version>0.8.14</version>
+        <executions>
+          <execution><goals><goal>prepare-agent</goal></goals></execution>
+          <execution><id>report</id><phase>verify</phase><goals><goal>report</goal></goals></execution>
+        </executions>
+      </plugin>
+    </plugins>
+  </build>
 </project>

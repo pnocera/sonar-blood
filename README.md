@@ -68,3 +68,7 @@ BLOOD_TEST_CLI="$(command -v blood)" mvn clean verify
 ```
 
 This enables the integration test against a real compiler. Without that variable the compiler test is skipped. JaCoCo results are under `target/site/jacoco/`. See [the server test procedure](TESTING.md) to verify scanner and server behavior.
+
+## License
+
+[MIT](LICENSE)
