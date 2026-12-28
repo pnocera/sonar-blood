@@ -1,0 +1,66 @@
+compiler_error|bug|Fix errors reported by the Blood compiler
+lint_finding|major|Review diagnostics from newer Blood linters
+dead_code|major|Remove unreachable definitions or declare the correct entry points
+debug_call|major|Remove temporary dbg calls before shipping
+cognitive_complexity|major|Reduce nesting and split complex functions
+bool_param_flag|minor|Replace boolean flags with named alternatives
+unused_local|major|Remove local variables that are never read
+shadowed_param|minor|Avoid hiding parameters with local names
+redundant_self_copy|major|Avoid copying a value onto itself
+empty_catch_swallow|bug|Handle failures in empty catch blocks
+todo_left_in_prod|major|Complete unfinished production code
+unused_closure_param|minor|Mark intentionally unused closure parameters
+silent_catch|bug|Make failure handling explicit in catch blocks
+assertless_test|major|Verify an outcome in each test
+conditional_assert|major|Ensure test assertions execute on all intended paths
+sleep_in_test|major|Replace sleep in tests with deterministic synchronization
+unwired_export|major|Connect exported definitions to their intended callers
+clone_in_loop|major|Avoid repeating expensive clones in loops
+needless_clone|major|Borrow or move values instead of cloning needlessly
+is_and_fallthrough|bug|Handle the fallthrough of combined pattern checks
+duplicate_match_arm|major|Consolidate duplicate match arms
+feature_other|major|Give feature variants precise names
+ambient_libc|major|Declare required system capabilities explicitly
+unmarked_copy|minor|Review copy semantics for plain data
+dead_provide_arena|minor|Remove unused arena providers
+unsafe_text_push_byte|bug|Preserve UTF-8 boundaries when appending bytes
+wildcard_enum_match|major|Handle enum variants explicitly
+checked_arith_in_wrap_helper|minor|Check arithmetic semantics inside wrapping helpers
+loop_transient_buffer|minor|Reuse temporary buffers across iterations
+discarded_allocating_call|minor|Avoid allocating a result that is discarded
+unused_needs|minor|Remove unused effect requirements
+large_copy_struct|minor|Avoid copying large structures by value
+unused_pure_result|minor|Use the result of a pure expression
+unchecked_hash_mul|bug|Make intended overflow behavior explicit in hash multiplication
+redundant_overflow_wrap|minor|Remove unnecessary wrapping arithmetic annotations
+silent_try_discard|major|Check the result of fallible operations
+remove_front_in_loop|minor|Avoid shifting a collection on every iteration
+swappable_str_params|minor|Use distinct types for easily confused string arguments
+redundant_is_before_match|minor|Remove redundant checks before pattern matching
+banned_knob_name|minor|Give configuration options meaningful names
+error_other_variant|minor|Name error cases precisely
+multi_letter_generic|minor|Follow Blood conventions for generic parameters
+endian_suffix_missing|minor|Document byte order in conversion names
+retired_std_alias|minor|Use current standard library names
+clone_then_clear|minor|Avoid cloning a buffer immediately before clearing it
+needless_get_cloned|minor|Borrow elements when an owned copy is unnecessary
+blocking_sleep_in_task|bug|Use cooperative waiting inside tasks
+irrefutable_let_assert|major|Remove assertions on patterns that always match
+eager_front_compact|minor|Avoid repeated eager compaction
+lex_stutter_error|major|Avoid redundant error name prefixes
+lex_stutter_type|minor|Avoid repeated type qualifiers
+lex_banned_suffix|minor|Use a descriptive name without redundant suffixes
+lex_of_prefix|minor|Follow conversion naming conventions
+lex_make_constructor|minor|Use idiomatic constructor names
+reverse_pop_drain|minor|Simplify reverse draining loops
+while_push_grow|minor|Use bulk growth for repeated pushes
+map_double_probe|minor|Avoid redundant lookups of the same key
+manual_for_else|minor|Express loop completion directly with for else
+indexed_for_mut|minor|Prefer direct mutable iteration where possible
+unused_fails|minor|Remove unused failure declarations
+ui_paired_open_end|minor|Use scoped UI construction
+ui_hoisted_style|minor|Keep UI styling close to its target
+ui_empty_button_box|minor|Simplify empty button containers
+derive_output_concat|major|Build generated output without repeated concatenation
+bare_interp_access|bug|Parenthesize field accesses in string interpolation
+diverging_binary_operand|bug|Remove unreachable operands of binary expressions
