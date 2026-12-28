@@ -1,0 +1,132 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink"
+     width="1280" height="440" viewBox="0 0 1280 440" role="img" aria-labelledby="name description">
+  <title id="name">sonar-blood</title>
+  <desc id="description">Cream and crimson lettering with falling drops above a sonar pulse traveling from SCAN to a PASS checkmark.</desc>
+  <defs>
+    <clipPath id="frame"><rect width="1280" height="440" rx="18"/></clipPath>
+    <radialGradient id="night" cx="50%" cy="44%" r="74%">
+      <stop stop-color="#390b14"/>
+      <stop offset=".58" stop-color="#1b070c"/>
+      <stop offset="1" stop-color="#0d0407"/>
+    </radialGradient>
+    <linearGradient id="red" gradientUnits="userSpaceOnUse" x1="0" x2="0" y1="112" y2="355">
+      <stop stop-color="#ff3d50"/>
+      <stop offset=".56" stop-color="#d4122c"/>
+      <stop offset="1" stop-color="#a10a20"/>
+    </linearGradient>
+    <linearGradient id="rim" gradientUnits="userSpaceOnUse" x1="0" x2="0" y1="0" y2="126">
+      <stop stop-color="#710214"/>
+      <stop offset="1" stop-color="#cb102c"/>
+    </linearGradient>
+    <linearGradient id="beam" gradientUnits="userSpaceOnUse" x1="0" x2="1280">
+      <stop stop-color="#ff4d5e" stop-opacity="0"/>
+      <stop offset=".16" stop-color="#ff4d5e"/>
+      <stop offset=".84" stop-color="#ff4d5e"/>
+      <stop offset="1" stop-color="#ff4d5e" stop-opacity="0"/>
+    </linearGradient>
+    <path id="bead" d="M0 -13C2 -6 8 -2 8 3a8 8 0 1 1-16 0c0-5 6-9 8-16Z"/>
+    <g id="echo" fill="none" stroke="#ff6673" stroke-width="3.5" stroke-linecap="round">
+      <path d="M12-10Q20 0 12 10"/>
+      <path d="M21-17Q35 0 21 17" opacity=".8"/>
+      <path d="M30-24Q50 0 30 24" opacity=".55"/>
+    </g>
+  </defs>
+  <style>
+    .drop { opacity:0; animation:fall 5s cubic-bezier(.58,0,.98,.62) infinite }
+    .second { animation-delay:-2.5s }
+    .sweep { stroke-dasharray:94 1500; stroke-dashoffset:95; animation:sweep 5s linear infinite }
+    .ring { opacity:0; animation:signal 5s ease-out infinite; transform-box:fill-box; transform-origin:center }
+    .pass { animation-delay:2.9s }
+    @keyframes fall {
+      0%,48% { transform:translateY(0); opacity:0 }
+      51%,83% { opacity:1 }
+      100% { transform:translateY(312px); opacity:0 }
+    }
+    @keyframes sweep { to { stroke-dashoffset:-1280 } }
+    @keyframes signal {
+      0%,19% { transform:scale(.6); opacity:0 }
+      22% { opacity:.9 }
+      41%,100% { transform:scale(2.1); opacity:0 }
+    }
+    @media (prefers-reduced-motion:reduce) {
+      .drop,.ring,.sweep { animation:none; opacity:0 }
+    }
+  </style>
+
+  <g clip-path="url(#frame)">
+    <rect width="1280" height="440" fill="url(#night)"/>
+    <g transform="translate(145 124)" fill="#c8102b"><use xlink:href="#bead" class="drop"/></g>
+    <g transform="translate(1087 136)" fill="#c8102b"><use xlink:href="#bead" class="drop second"/></g>
+
+    <!-- Monoline lettering, independent of installed fonts. -->
+    <g transform="translate(19 13) scale(.94)">
+      <g fill="none" stroke-width="27" stroke-linecap="round" stroke-linejoin="round">
+        <path stroke="#f6e7e2" d="
+          M157 207C145 190 101 192 101 216C101 240 160 231 160 255C160 280 112 283 98 262
+          M202 236a40 40 0 1 0 80 0a40 40 0 1 0-80 0
+          M324 276V196 M324 236a40 40 0 0 1 80 0V276
+          M446 236a40 40 0 1 0 80 0a40 40 0 1 0-80 0 M526 196V276
+          M569 276V196 M569 238Q570 196 619 196"/>
+        <path stroke="url(#red)" d="
+          M661 236H694
+          M736 128V276 M736 236a40 40 0 1 0 80 0a40 40 0 1 0-80 0
+          M858 128V276
+          M900 236a40 40 0 1 0 80 0a40 40 0 1 0-80 0
+          M1022 236a40 40 0 1 0 80 0a40 40 0 1 0-80 0
+          M1144 236a40 40 0 1 0 80 0a40 40 0 1 0-80 0 M1224 128V276"/>
+      </g>
+      <path fill="url(#red)" d="
+        M766 280Q771 283 771 295L772 323C766 336 768 345 776 345S786 336 780 323L781 295Q781 283 786 280Z
+        M847.5 279Q852.8 281.2 852.8 289.8L853.8 310C847.5 319.3 849.6 325.8 858 325.8S868.5 319.3 862.2 310L863.3 289.8Q863.3 281.2 868.5 279Z
+        M918 276Q922 277.8 922 285.1L922.8 302.2C918 310.2 919.6 315.6 926 315.6S934 310.2 929.2 302.2L930 285.1Q930 277.8 934 276Z
+        M939.2 278Q944.1 280.9 944.1 292.6L945.1 319.7C939.2 332.3 941.2 341.1 949 341.1S958.8 332.3 952.9 319.7L953.9 292.6Q953.9 280.9 958.8 278Z
+        M1052 279Q1057 281.4 1057 291L1058 313.4C1052 323.8 1054 331 1062 331S1072 323.8 1066 313.4L1067 291Q1067 281.4 1072 279Z
+        M1213.3 279Q1218.7 282.4 1218.7 295.8L1219.7 327.2C1213.3 341.7 1215.4 351.8 1224 351.8S1234.7 341.7 1228.3 327.2L1229.3 295.8Q1229.3 282.4 1234.7 279Z"/>
+    </g>
+
+    <!-- Sonar transmission and quality gate. -->
+    <path d="M0 371H1280" stroke="url(#beam)" stroke-width="3" opacity=".55"/>
+    <path d="M0 371H1280" class="sweep" stroke="#ffd9d6" stroke-width="4" stroke-linecap="round"/>
+    <g transform="translate(284 371)">
+      <use xlink:href="#echo"/>
+      <use xlink:href="#echo" transform="scale(-1 1)"/>
+      <circle r="6" fill="#ffb5b6"/>
+      <circle class="ring" r="15" fill="none" stroke="#ffabae" stroke-width="2"/>
+    </g>
+    <g transform="translate(996 371)">
+      <circle class="ring pass" r="16" fill="none" stroke="#ffabae" stroke-width="2"/>
+      <circle r="18" stroke="#ff6673" stroke-width="3.5" fill="#310911"/>
+      <path d="M-8 0l6 6 11-13" fill="none" stroke="#ffc2be" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+    </g>
+    <g fill="#ff949c" font-family="ui-monospace,Menlo,Consolas,monospace" font-size="17" letter-spacing="3" text-anchor="middle">
+      <text x="284" y="418">SCAN</text>
+      <text x="996" y="418">PASS</text>
+    </g>
+
+    <!-- Upper edge and highlights. -->
+    <path fill="url(#rim)" d="
+      M0 0H1280V19
+      Q1260 19 1256 32C1256 63 1233 63 1233 34Q1233 17 1218 22
+      Q1203 24 1203 38L1201 76C1214 107 1175 111 1187 76L1185 37Q1185 20 1172 21
+      Q1154 22 1154 37L1153 50C1166 81 1126 82 1139 50L1138 35Q1138 17 1117 21
+      Q1094 21 1094 37L1093 105C1109 142 1065 142 1081 105L1080 38Q1080 19 1060 22
+      Q1030 24 1028 40C1031 65 1005 65 1008 40Q1008 17 980 22
+      Q959 24 959 38L958 71C974 104 929 104 945 71L944 36Q944 16 920 22
+      Q900 23 899 35C900 59 874 59 878 34Q878 20 856 22
+      Q832 24 832 40L831 52C843 80 806 80 819 52L818 35Q818 19 798 21
+      Q771 26 770 35C774 64 745 64 748 35Q748 18 726 22
+      Q696 23 695 39C699 73 668 73 672 39Q672 17 650 22
+      Q619 24 618 33C620 55 595 55 597 33Q597 20 578 22
+      Q555 25 555 42C558 72 524 72 528 42Q528 16 505 22
+      Q483 28 482 35C485 56 460 56 462 35Q462 17 439 22
+      Q414 24 414 36L413 56C427 84 387 84 401 56L400 37Q400 19 374 22
+      Q346 26 345 36C348 63 320 63 323 36Q323 15 299 22
+      Q271 25 271 39L270 69C286 108 240 108 256 69L255 37Q255 17 235 22
+      Q213 25 212 39C217 68 185 68 190 39Q190 15 174 21
+      Q152 23 152 39L151 94C168 132 122 132 139 94L138 38Q138 18 116 22
+      Q104 23 104 34C109 62 77 62 81 34Q81 18 66 22
+      Q50 23 50 40L49 61C64 96 23 96 37 61L36 37Q36 18 0 20Z"/>
+    <path d="M40 35V63M142 35V96M259 35V70M404 35V56M822 35V52M948 35V72M1084 35V109M1142 35V50M1189 35V78"
+          fill="none" stroke="#ff9aa2" stroke-width="2.6" stroke-linecap="round" opacity=".62"/>
+  </g>
+</svg>

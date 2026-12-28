@@ -1,3 +1,5 @@
+![sonar-blood, dripping red lettering above an animated sonar pulse from SCAN to PASS](assets/banner.svg)
+
 # sonar-blood
 
 Blood support for SonarQube Community Build. Tested with **26.10.0.133078**, SonarScanner CLI **8.1.0** and Blood **0.0.23**. This is an independent server plugin. It does not require SonarLint or a custom scanner build.
